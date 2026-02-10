@@ -1,0 +1,136 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+.menu {
+  font-family: 'Poppins', sans-serif !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 240px;
+  height: 100vh;
+  padding: 25px 20px;
+  background-color: #ffffff;
+  border-right: 1px solid #e6e6e6;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  font-size: 12pt; 
+}
+
+.brand {
+  display: flex;
+  align-items: center;   
+  gap: 8px;              
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 40px;
+  color:  #0f3884;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.brand .logo {
+  width: 80px;  
+  height: 80px; 
+  object-fit: contain; 
+}
+
+
+
+.menu .left {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.menu button {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #333;
+  font-size: 10pt; 
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.2s, color 0.2s;
+  font-family: 'Poppins', sans-serif;
+}
+
+.menu button:hover {
+  background-color: #f5f5f5;
+}
+
+
+.menu button .active-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  border-radius: 2px;
+  background-color: transparent;
+  transition: background 0.2s;
+}
+
+.menu button.active .active-indicator {
+  background-color: #0f3884;
+}
+
+.menu button.active .text {
+  color: #0f3884;
+  font-weight: 500;
+}
+
+
+.menu i {
+  font-size: 12px;
+  width: 20px;
+  text-align: center;
+  line-height: 1;
+  color: #252525;
+}
+
+
+.menu .badge {
+  margin-left: auto;
+  background-color: #0f3884;
+  color: white;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 12px;
+}
+
+.menu .logout {
+  margin-top: auto;
+  width: 100%;
+  background: #e74c3c;
+  color: white;
+  padding: 12px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  transition: background 0.2s;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12pt;
+}
+
+.menu .logout:hover {
+  background: #c0392b;
+}
+
+
+.main-content {
+  margin-left: 260px; 
+  padding: 20px;
+}

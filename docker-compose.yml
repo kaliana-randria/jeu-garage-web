@@ -1,0 +1,72 @@
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: ./backend
+    container_name: laravel_app
+    working_dir: /var/www/html
+    volumes:
+      - ./backend:/var/www/html
+    networks:
+      - laravel_network
+    depends_on:
+      - db
+    ports:
+      - "8001:8001"
+    command: bash -c "composer install && php -S 0.0.0.0:8001 -t public"
+
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: reparation
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    networks:
+      - laravel_network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    networks:
+      - laravel_network
+
+  frontend:
+    image: node:20
+    container_name: vue_frontend
+    working_dir: /var/www/frontend
+    volumes:
+      - ./frontend:/var/www/frontend
+    ports:
+      - "5173:5173"
+    command: bash -c "npm install && npm run dev"
+    networks:
+      - laravel_network
+
+  firestore-listener:
+    image: node:20
+    container_name: firestore_listener
+    working_dir: /var/www/listener
+    volumes:
+      - ./backend/firestore-listener:/var/www/listener
+    networks:
+      - laravel_network
+    depends_on:
+      - app
+    command: bash ./wait-for-app.sh
+
+networks:
+  laravel_network:
+
+volumes:
+  dbdata:
